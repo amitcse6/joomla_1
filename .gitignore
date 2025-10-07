@@ -1,0 +1,130 @@
+# Joomla! .gitignore
+
+# Configuration files with sensitive data
+configuration.php
+configuration.php-dist
+
+# Cache directories
+cache/
+/cache/*
+!cache/index.html
+
+# Log files
+*.log
+logs/
+*.log.*
+
+# Temporary files
+tmp/
+/tmp/*
+!tmp/index.html
+
+# Administrator cache
+administrator/cache/
+/administrator/cache/*
+!administrator/cache/index.html
+
+# Installation directory (should be removed after installation)
+installation/
+/installation/*
+
+# User uploaded files (optional - uncomment if you don't want to track uploads)
+# images/stories/
+# media/
+
+# Backup files
+*.bak
+*.backup
+*.sql
+*.gz
+*.tar
+*.zip
+
+# Development files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+*~
+*.swp
+*.swo
+
+# IDE files
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+.project
+.buildpath
+
+# Node.js (if using build tools)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Composer (if using)
+vendor/
+composer.lock
+
+# Environment files
+.env
+.env.local
+.env.production
+
+# Database dumps
+*.sql
+food_install.sql
+
+# Documentation that might contain sensitive info
+FOOD_README.md
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Icon?
+ehthumbs.db
+Thumbs.db
+
+# JetBrains IDEs
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Visual Studio Code
+.vscode/
+*.code-workspace
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Vim
+*.swp
+*.swo
+*~
+
+# Emacs
+*~
+\#*\#
+/.emacs.desktop
+/.emacs.desktop.lock
+*.elc
+auto-save-list
+tramp
+.\#*
+
+# Local development
+.htaccess.local
+robots.txt.local
+
+# Error logs
+error.log
+error_log
