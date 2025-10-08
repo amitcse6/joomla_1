@@ -31,10 +31,10 @@ if ($mosConfig_offline == 1) {
 
 /**/
 //Installation sub folder check, removed for work with CVS
-if (file_exists( 'installation/index.php' )) {
-	include ('offline.php');
-	exit();
-}
+// if (file_exists( 'installation/index.php' )) {
+// 	include ('offline.php');
+// 	exit();
+// }
 /**/
 
 // load system bot group

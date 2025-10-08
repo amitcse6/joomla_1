@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<mosinstall type="component">
+    <name>Shop</name>
+    <author>Admin</author>
+    <creationDate>January 2024</creationDate>
+    <copyright>Copyright (C) 2024. All rights reserved.</copyright>
+    <license>GNU/GPL</license>
+    <authorEmail>admin@localhost</authorEmail>
+    <authorUrl>http://localhost</authorUrl>
+    <version>1.0.0</version>
+    <description>Simple e-commerce shop component for Joomla 1.0</description>
+    
+    <files>
+        <filename>shop.php</filename>
+    </files>
+    
+    <administration>
+        <menu>Shop</menu>
+        <files>
+            <filename>admin.shop.php</filename>
+            <filename>toolbar.shop.php</filename>
+        </files>
+    </administration>
+</mosinstall>

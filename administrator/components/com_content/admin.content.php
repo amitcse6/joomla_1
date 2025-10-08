@@ -145,9 +145,6 @@ function viewContent( $sectionid, $option ) {
 		// used to show All content items
 		$where = array(
 		"c.state 	>= 0",
-		"c.catid 	= cc.id",
-		"cc.section = s.id",
-		"s.scope	= 'content'",
 		);
 		$order = "\n ORDER BY s.title, c.catid, cc.ordering, cc.title, c.ordering";
 		$all = 1;
@@ -161,9 +158,6 @@ function viewContent( $sectionid, $option ) {
 	} else {
 		$where = array(
 		"c.state 	>= 0",
-		"c.catid 	= cc.id",
-		"cc.section = s.id",
-		"s.scope 	= 'content'",
 		"c.sectionid = '$sectionid'"
 		);
 		$order 		= "\n ORDER BY cc.ordering, cc.title, c.ordering";
@@ -190,7 +184,9 @@ function viewContent( $sectionid, $option ) {
 
 	// get the total number of records
 	$query = "SELECT COUNT(*)"
-	. "\n FROM #__content AS c, #__categories AS cc, #__sections AS s"
+	. "\n FROM #__content AS c"
+	. "\n LEFT JOIN #__categories AS cc ON c.catid = cc.id"
+	. "\n LEFT JOIN #__sections AS s ON cc.section = s.id AND s.scope = 'content'"
 	. ( count( $where ) ? "\n WHERE " . implode( ' AND ', $where ) : "" )
 	;
 	$database->setQuery( $query );
@@ -199,7 +195,9 @@ function viewContent( $sectionid, $option ) {
 	$pageNav = new mosPageNav( $total, $limitstart, $limit );
 
 	$query = "SELECT c.*, g.name AS groupname, cc.name, u.name AS editor, f.content_id AS frontpage, s.title AS section_name, v.name AS author"
-	. "\n FROM #__content AS c, #__categories AS cc, #__sections AS s"
+	. "\n FROM #__content AS c"
+	. "\n LEFT JOIN #__categories AS cc ON c.catid = cc.id"
+	. "\n LEFT JOIN #__sections AS s ON cc.section = s.id AND s.scope = 'content'"
 	. "\n LEFT JOIN #__groups AS g ON g.id = c.access"
 	. "\n LEFT JOIN #__users AS u ON u.id = c.checked_out"
 	. "\n LEFT JOIN #__users AS v ON v.id = c.created_by"
@@ -300,7 +298,9 @@ function viewArchive( $sectionid, $option ) {
 
 	// get the total number of records
 	$query = "SELECT COUNT(*)"
-	. "FROM #__content AS c, #__categories AS cc, #__sections AS s"
+	. "\n FROM #__content AS c"
+	. "\n LEFT JOIN #__categories AS cc ON c.catid = cc.id"
+	. "\n LEFT JOIN #__sections AS s ON cc.section = s.id AND s.scope = 'content'"
 	. ( count( $where ) ? "\n WHERE " . implode( ' AND ', $where ) : '' )
 	;
 	$database->setQuery( $query );
@@ -310,7 +310,9 @@ function viewArchive( $sectionid, $option ) {
 	$pageNav = new mosPageNav( $total, $limitstart, $limit  );
 
 	$query = "SELECT c.*, g.name AS groupname, cc.name, v.name AS author"
-	. "\n FROM #__content AS c, #__categories AS cc, #__sections AS s"
+	. "\n FROM #__content AS c"
+	. "\n LEFT JOIN #__categories AS cc ON c.catid = cc.id"
+	. "\n LEFT JOIN #__sections AS s ON cc.section = s.id AND s.scope = 'content'"
 	. "\n LEFT JOIN #__groups AS g ON g.id = c.access"
 	. "\n LEFT JOIN #__users AS v ON v.id = c.created_by"
 	. ( count( $where ) ? "\n WHERE " . implode( ' AND ', $where ) : '' )
